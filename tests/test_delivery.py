@@ -22,6 +22,13 @@ class DeliveryTests(unittest.TestCase):
         self.receive = Mock(return_value=Reply("local-ok", {"item": {"state": "ready"}}))
         self.router = Router("read-only", {"reader": self.receive}, capacity=1)
 
+    def test_discovery_is_detached(self):
+        first = self.router.available(ACCESS)
+        first["versions"].clear()
+        first["actions"].clear()
+        self.assertEqual(self.router.available(ACCESS),
+                         dict(versions=["1.0.0"], actions={"evidence": "r1"}, available=True))
+
     def test_closed_envelope(self):
         for raw in (
             b"", b"[]", b"{}", b"null", b"\xff", b"[" * 2000, b"x" * 4097,
@@ -50,6 +57,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_lost_or_invalid_response(self):
         for outcome in (RuntimeError("internal"), Reply("other"), None,
+                        Reply("local-ok", []), Reply("local-ok", False), Reply("local-ok", ""),
                         Reply("local-ok", {"item": {"state": {"hidden": "value"}}})):
             receive = Mock(side_effect=[outcome])
             router = Router("read-only", {"reader": receive})

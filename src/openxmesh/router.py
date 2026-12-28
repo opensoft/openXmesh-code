@@ -13,7 +13,7 @@ from .messages import Access, Delivery, Reply, check_access, decode, identifier
 def _evidence(reply, route, subject, fields):
     if route["role"] != "evidence" or not fields:
         return {}
-    records = reply.records or {}
+    records = {} if reply.records is None else reply.records
     require(isinstance(records, dict), "records")
     row = records.get(subject, {})
     require(isinstance(row, dict), "row")

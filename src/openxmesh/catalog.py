@@ -36,4 +36,6 @@ class Catalog:
         key = (access.identity, access.principal, access.owner)
         allowed = {b["id"] for k, b in self.routes.items() if k[:3] == key}
         observed = {op: access.revision for op in allowed}
-        return discover(self.profile, observed, access.operations)
+        result = discover(self.profile, observed, access.operations)
+        result["versions"] = list(result["versions"])
+        return result

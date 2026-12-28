@@ -1,27 +1,57 @@
-# openXmesh-code
+# openXmesh
 
-The **code leg** of the `openxmesh` project: the implementation and its
-tests. The requirements it implements live in
-[`opensoft/openXmesh-spec`](https://github.com/opensoft/openXmesh-spec).
+Send a versioned reference to an in-process receiver. A host supplies
+current scope and chooses the receivers. The package needs no checkout
+of openXfactory, running service or production credentials.
 
-**Clone the assembly root, not this repository.** This leg is mounted as a
-submodule at `code/` inside
-[`opensoft/openXmesh`](https://github.com/opensoft/openXmesh), which
-is what pins the commit of this repository that the project currently is:
+## Install and test
+
+Use a fresh virtual environment with Python 3.12 in this code leg.
 
 ```sh
-git clone --recurse-submodules https://github.com/opensoft/openXmesh.git
-cd openXmesh
-make bootstrap
+python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
+python -m pip install --no-index --no-deps --no-build-isolation .
+python -m pip check
+openxmesh --example
+tests="$PWD/tests"
+(cd /tmp && python -I -B -m unittest discover -s "$tests")
 ```
 
-Working here directly is fine — it is an ordinary repository with an ordinary
-branch. What advancing this leg does NOT do is advance the project: that is a
-commit in the assembly root moving the gitlink, `contracts/code-pin.yaml` and
-any workflow `@<sha>` reference together.
+The CLI also accepts one JSON object on stdin, limited to 4096 bytes.
+It uses a fixed synthetic read-only client. The example below returns
+only the state field of item. All fields are required strings.
 
-Being the code leg confers no authority over the implementation. The split is
-navigation; authority travels in grants, and a project that keeps spec and
-code in one repository is reviewed identically.
+```json
+{"correlation":"first","version":"1.0.0","operation":"evidence","effect":"read","transport":"http","path":"/v1/evidence","job":"none","subject":"item","revision":"r1","reference":"item"}
+```
 
-Topic: `xf-project-openxmesh`.
+## Host API
+
+```python
+import json
+from openxmesh import Access, Router, Reply
+from openxmesh.__main__ import EXAMPLE
+
+def read(message):
+    return Reply("local-ok", {message.subject: {"state": "ready", "detail": "internal"}})
+
+router = Router("read-only", {"reader": read})
+access = Access("client-grant", "machine", "user", "item", "r1",
+                frozenset({"evidence"}), frozenset({"state"}))
+assert router.available(access)["actions"] == {"evidence": "r1"}
+assert router.send(json.dumps(EXAMPLE).encode(), access)["evidence"] == {"state": "ready"}
+```
+
+The host must authenticate first and provide fresh access on every call.
+Use a separate router per trust domain. The bundled catalogs are public
+pilot examples. The durable example also maps a writer and scheduled job.
+Transports are labels only. Receivers must verify references, permissions,
+preconditions, proof and idempotency before any effect. No result grants
+approval. Use `park(packet)` to check a decision packet for parked delivery.
+
+A correlation is scoped to one caller on one router. Retries return the
+same result without evidence. Conflicts and unresolved deliveries raise
+`Finding`. Reconcile uncertainty with the receiver. The bounded ledger
+defaults to 1024 entries, rejects new deliveries when full and does not
+survive process exit. Use a fresh correlation to request fresh evidence.
+See provenance.json for the public reference and source transformations.

@@ -1,0 +1,72 @@
+{
+  "repository": "opensoft/openXfactory",
+  "commit": "2aab853247b674a759939366645a1eb2cab06f6c",
+  "files": [
+    {
+      "source": "LICENSE",
+      "sha256": "63fdba9c0f49d9b5dd1705c412ab68a03da66856d53707c03459df8ee37f242b",
+      "destination": "LICENSE",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/bindings.py",
+      "sha256": "8e48b1a8fab8fb25df596c5db8ae6a073c38ad81038811654c3ee2ccb4df62d9",
+      "destination": "src/openxmesh/bindings.py",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/document.py",
+      "sha256": "85d8154915a3a591da645f999601c770ae5533199892034df8c03bea92a16f18",
+      "destination": "src/openxmesh/document.py",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/data/inventory.schema.json",
+      "sha256": "6eef45c5b027dc217ce5e8873875daed3ce60c0b05cf296e6b3d71205274b01f",
+      "destination": "src/openxmesh/data/inventory.schema.json",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/data/declaration.schema.json",
+      "sha256": "f4aa6ebf88bdbba03e77600d0cabf44cf2bcfad0184714acc116da653d235be4",
+      "destination": "src/openxmesh/data/declaration.schema.json",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/data/examples/read-only.json",
+      "sha256": "f2d81b10c063cab18f751e63d9f69d6730396452b9f72e80366e88c703d824e0",
+      "destination": "src/openxmesh/data/examples/read-only.json",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/data/examples/read-only-inventory.json",
+      "sha256": "0308933848fedae3d984360767bbcb53c641b4dae00e0b12b0cf5b8be2839e67",
+      "destination": "src/openxmesh/data/examples/read-only-inventory.json",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/data/examples/durable.json",
+      "sha256": "a838aa6d1857bec9b8771fe10a61e981771626d5cbe4ca7ebdc8be5f4d329994",
+      "destination": "src/openxmesh/data/examples/durable.json",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/data/examples/durable-inventory.json",
+      "sha256": "96a658a45760db94a90b430bdbf42bbf2531c466783b08a22d2304de20e52163",
+      "destination": "src/openxmesh/data/examples/durable-inventory.json",
+      "mode": "exact"
+    },
+    {
+      "source": "scripts/headless_profile/disclosure.py",
+      "sha256": "0a5835901991898315bb18f7f10516a085cf4fd6e0963e44469fd961924bbab3",
+      "destination": "src/openxmesh/disclosure.py",
+      "mode": "delivery and projection only"
+    },
+    {
+      "source": "requirements/hermes-runtime-contracts.lock",
+      "sha256": "f6072e03e475996275edb03f5c5be5ac6371b24a5ee51d56bd48f8699ed2e5f2",
+      "destination": "requirements.txt",
+      "mode": "jsonschema runtime subset plus pinned wheel builder"
+    }
+  ]
+}
